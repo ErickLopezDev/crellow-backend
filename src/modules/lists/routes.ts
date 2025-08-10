@@ -7,7 +7,7 @@ import { CreateListSchema, UpdateListSchema } from '../../schemas';
 
 const router = Router();
 
-router.post('/', verifyToken, restrictToBoard, validateRequest(CreateListSchema), ListController.createList);
+router.post('/', verifyToken, restrictToBoard, ListController.createList);
 router.patch('/:id', verifyToken, restrictToBoard, validateRequest(UpdateListSchema), ListController.updateList);
 router.delete('/:id', verifyToken, restrictToBoard, ListController.deleteList);
 

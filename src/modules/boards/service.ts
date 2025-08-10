@@ -1,6 +1,8 @@
 import { Types } from 'mongoose';
 import Board from '../../models/Board';
 import { CreateBoardSchemaType, UpdateBoardSchemaType } from '../../schemas';
+import List from '../../models/List';
+import Card from '../../models/Card';
 
 export class BoardService {
   static async createBoard(data: CreateBoardSchemaType, userId: string) {
@@ -77,5 +79,36 @@ export class BoardService {
       throw new Error('Board not found');
     }
     return { message: 'Tablero eliminado' };
+  }
+  static async getFullBoard(boardId: string) {
+    const objectId = new Types.ObjectId(boardId);
+
+    const board = await Board.findById(objectId)
+      .populate('owner', 'name email')
+      .populate('members.userId', 'name email')
+      .lean(); // Devuelve objetos JS planos
+
+    if (!board) {
+      throw new Error('Board not found');
+    }
+
+    const lists = await List.find({ boardId: objectId }).sort({ position: 1 }).lean();
+
+    const listIds = lists.map(l => l._id);
+    const cards = await Card.find({ listId: { $in: listIds } })
+      .populate('members', 'name email')
+      .sort({ position: 1 })
+      .lean();
+
+    // Agrupar las cards dentro de su lista correspondiente
+    const listsWithCards = lists.map(list => ({
+      ...list,
+      cards: cards.filter(c => c.listId.toString() === list._id.toString())
+    }));
+
+    return {
+      ...board,
+      lists: listsWithCards
+    };
   }
 }

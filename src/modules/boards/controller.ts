@@ -14,9 +14,9 @@ export class BoardController {
       return res.status(201).json(board);
     } catch (error: any) {
       return res.status(400).json({ message: error.message });
-   
 
- }
+
+    }
   }
   static async getUserBoards(req: AuthRequest, res: Response) {
     try {
@@ -50,6 +50,14 @@ export class BoardController {
     try {
       const result = await BoardService.deleteBoard(req.params.id);
       return res.status(200).json(result);
+    } catch (error: any) {
+      return res.status(404).json({ message: error.message });
+    }
+  }
+  static async getFullBoard(req: Request, res: Response) {
+    try {
+      const board = await BoardService.getFullBoard(req.params.id);
+      return res.status(200).json(board);
     } catch (error: any) {
       return res.status(404).json({ message: error.message });
     }
