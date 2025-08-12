@@ -14,6 +14,7 @@ export class CardController {
   }
 
   static async updateCard(req: Request, res: Response) {
+    console.log('UPDATECARDD ====== ' , req.params.id)
     try {
       const data = req.body as UpdateCardSchemaType;
       const card = await CardService.updateCard(req.params.id, data);

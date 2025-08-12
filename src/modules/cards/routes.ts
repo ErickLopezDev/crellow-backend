@@ -7,8 +7,8 @@ import { CreateCardSchema, UpdateCardSchema } from '../../schemas';
 
 const router = Router();
 
-router.post('/', verifyToken, restrictToBoard, validateRequest(CreateCardSchema), CardController.createCard);
-router.patch('/:id', verifyToken, restrictToBoard, validateRequest(UpdateCardSchema), CardController.updateCard);
+router.post('/', verifyToken, restrictToBoard, CardController.createCard);
+router.patch('/:id', verifyToken, restrictToBoard, CardController.updateCard);
 router.delete('/:id', verifyToken, restrictToBoard, CardController.deleteCard);
 
 export default router;

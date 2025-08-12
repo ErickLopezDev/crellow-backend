@@ -4,17 +4,8 @@ import List from '../../models/List';
 import User from '../../models/User';
 import Label from '../../models/Label';
 import { CreateCardSchemaType, UpdateCardSchemaType } from '@/schemas';
+import { ICard } from '../../models/Card';
 
-interface ICardDocument extends Document {
-  title: string;
-  description?: string;
-  listId: Types.ObjectId;
-  members: Types.ObjectId[];
-  labelIds: Types.ObjectId[];
-  dueDate?: Date;
-  position: number;
-  createdAt: Date;
-}
 
 export class CardService {
   static async createCard(data: CreateCardSchemaType) {
@@ -66,7 +57,8 @@ export class CardService {
   }
 
   static async updateCardList(cardId: string, listId: string) {
-    const card = await Card.findById(cardId) as ICardDocument;
+    console.log('UPDATE-CARD-LIST ====== ' , cardId, listId)
+    const card = await Card.findById(cardId) as ICard;
     if (!card) {
       throw new Error('Card not found');
     }
@@ -95,7 +87,7 @@ export class CardService {
   }
 
   static async updateCard(cardId: string, data: UpdateCardSchemaType) {
-    const card = await Card.findById(cardId) as ICardDocument;
+    const card = await Card.findById(cardId) as ICard;
     if (!card) {
       throw new Error('Card not found');
     }

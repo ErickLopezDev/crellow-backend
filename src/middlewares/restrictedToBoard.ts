@@ -7,7 +7,12 @@ interface AuthRequest extends Request {
 }
 
 export const restrictToBoard = async (req: AuthRequest, res: Response, next: NextFunction) => {
-  const boardId = req.params.id || req.body.boardId || req.params.boardId;
+  console.log('ESTAMOS EN RESTRICT *********')
+  const boardId = req.params.boardId || req.query.boardId || req.body.boardId ;
+  if (!boardId) {
+      console.log('UNDIFAIN=========', req)
+  }
+  console.log('======= RESTRICT TO BOARD =====', boardId)
   try {
     const board = await Board.findById(boardId);
     if (!board) {

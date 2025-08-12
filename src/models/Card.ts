@@ -1,11 +1,11 @@
-import { Schema, model, Document } from 'mongoose';
+import { Types,Schema, model, Document } from 'mongoose';
 
-interface ICard extends Document {
+export interface ICard extends Document {
   title: string;
   description?: string;
-  listId: Schema.Types.ObjectId;
-  members: Schema.Types.ObjectId[];
-  labelIds: Schema.Types.ObjectId[];
+  listId: Types.ObjectId;
+  members: Types.ObjectId[];
+  labelIds: Types.ObjectId[];
   dueDate?: Date;
   position: number;
   createdAt: Date;

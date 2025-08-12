@@ -10,7 +10,7 @@ const router = Router();
 router.post('/', verifyToken, BoardController.createBoard);
 router.get('/', verifyToken, BoardController.getUserBoards);
 router.get('/:id', verifyToken, restrictToBoard, BoardController.getBoard);
-router.patch('/:id', verifyToken, restrictToBoard, validateRequest(UpdateBoardSchema), BoardController.updateBoard);
+router.patch('/:id', verifyToken, restrictToBoard, BoardController.updateBoard);
 router.delete('/:id', verifyToken, restrictToBoard, BoardController.deleteBoard);
 router.get('/:id/full', verifyToken, restrictToBoard, BoardController.getFullBoard);
 
