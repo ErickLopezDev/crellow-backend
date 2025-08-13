@@ -7,7 +7,9 @@ import { CreateInvitationSchema, UpdateInvitationSchema } from '../../schemas';
 
 const router = Router();
 
-router.post('/', verifyToken, restrictToBoard, validateRequest(CreateInvitationSchema), InvitationController.createInvitation);
-router.patch('/:id', verifyToken, validateRequest(UpdateInvitationSchema), InvitationController.updateInvitation);
+router.post('/', verifyToken, restrictToBoard, InvitationController.createInvitation);
+router.get('/', verifyToken, InvitationController.getMyInvitations);
+router.patch('/:id', verifyToken, InvitationController.updateInvitation);
+router.delete('/:id', verifyToken, InvitationController.deleteInvitation);
 
 export default router;
