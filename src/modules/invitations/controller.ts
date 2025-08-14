@@ -1,4 +1,3 @@
-// Updated controller: invitation.controller.ts
 import { Request, Response } from 'express';
 import { InvitationService } from './service';
 import { CreateInvitationSchemaType, UpdateInvitationSchemaType } from '../../schemas';

@@ -111,4 +111,68 @@ export class BoardService {
       lists: listsWithCards
     };
   }
+  static async updateListOrder(boardId: string, orders: { listId: string; position: number }[]) {
+    if (!Array.isArray(orders) || orders.length === 0) {
+      throw new Error('Invalid orders array');
+    }
+
+    const objectBoardId = new Types.ObjectId(boardId);
+    const listIds = orders.map(o => new Types.ObjectId(o.listId));
+
+    // Validate all lists belong to the board
+    const existingLists = await List.find({ _id: { $in: listIds }, boardId: objectBoardId });
+    if (existingLists.length !== orders.length) {
+      throw new Error('Some lists do not belong to this board');
+    }
+
+    // Prepare bulk operations
+    const bulkOps = orders.map(order => ({
+      updateOne: {
+        filter: { _id: new Types.ObjectId(order.listId) },
+        update: { $set: { position: order.position } }
+      }
+    }));
+
+    await List.bulkWrite(bulkOps);
+  }
+
+  static async updateCardOrder(boardId: string, orders: { cardId: string; listId: string; position: number }[]) {
+    if (!Array.isArray(orders) || orders.length === 0) {
+      throw new Error('Invalid orders array');
+    }
+
+    const objectBoardId = new Types.ObjectId(boardId);
+    const uniqueListIds = [...new Set(orders.map(o => o.listId))].map(id => new Types.ObjectId(id));
+    const cardIds = orders.map(o => new Types.ObjectId(o.cardId));
+
+    // Validate target lists belong to the board
+    const existingLists = await List.find({ _id: { $in: uniqueListIds }, boardId: objectBoardId });
+    if (existingLists.length !== uniqueListIds.length) {
+      throw new Error('Some target lists do not belong to this board');
+    }
+
+    // Validate cards belong to the board's lists (current state)
+    const existingCards = await Card.find({ _id: { $in: cardIds } });
+    if (existingCards.length !== orders.length) {
+      throw new Error('Some cards not found');
+    }
+
+    const currentListIds = existingCards.map(c => c.listId.toString());
+    const boardLists = await List.find({ boardId: objectBoardId }).select('_id');
+    const boardListIds = boardLists.map(l => l.id.toString());
+
+    if (!currentListIds.every(id => boardListIds.includes(id))) {
+      throw new Error('Some cards do not belong to this board');
+    }
+
+    // Prepare bulk operations
+    const bulkOps = orders.map(order => ({
+      updateOne: {
+        filter: { _id: new Types.ObjectId(order.cardId) },
+        update: { $set: { listId: new Types.ObjectId(order.listId), position: order.position } }
+      }
+    }));
+
+    await Card.bulkWrite(bulkOps);
+  }
 }

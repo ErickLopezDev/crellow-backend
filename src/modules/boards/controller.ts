@@ -62,4 +62,22 @@ export class BoardController {
       return res.status(404).json({ message: error.message });
     }
   }
+  static async updateListOrder(req: Request, res: Response){
+    try{
+      const { orders } = req.body;
+      await BoardService.updateListOrder(req.params.id, orders);
+      return res.status(200).json({message: 'list position udpated succesfully'});
+    }catch(error: any){
+      return res.status(400)
+    }
+  }
+  static async updateCardOrder(req: Request, res: Response) {
+    try {
+      const { orders } = req.body;
+      await BoardService.updateCardOrder(req.params.id, orders);
+      return res.status(200).json({ message: 'Card positions updated successfully' });
+    } catch (error: any) {
+      return res.status(400).json({ message: error.message });
+    }
+  }
 }

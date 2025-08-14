@@ -1,4 +1,3 @@
-// Updated model: invitation.model.ts
 import { Types, Schema, model, Document } from 'mongoose';
 
 interface IInvitation extends Document {

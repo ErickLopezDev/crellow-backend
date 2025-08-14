@@ -14,7 +14,6 @@ export class ListController {
   }
 
   static async updateList(req: Request, res: Response) {
-    console.log('CONTROLLER: updateList -> ', req)
     try {
       const data = req.body as UpdateListSchemaType;
       const list = await ListService.updateList(req.params.id, data);
@@ -32,4 +31,5 @@ export class ListController {
       return res.status(404).json({ message: error.message });
     }
   }
+  
 }

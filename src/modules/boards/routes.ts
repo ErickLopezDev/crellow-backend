@@ -14,4 +14,7 @@ router.patch('/:id', verifyToken, restrictToBoard, BoardController.updateBoard);
 router.delete('/:id', verifyToken, restrictToBoard, BoardController.deleteBoard);
 router.get('/:id/full', verifyToken, restrictToBoard, BoardController.getFullBoard);
 
+router.patch('/:id/list-order', verifyToken, restrictToBoard, BoardController.updateListOrder);
+router.patch('/:id/card-order', verifyToken, restrictToBoard, BoardController.updateCardOrder);
+
 export default router;
