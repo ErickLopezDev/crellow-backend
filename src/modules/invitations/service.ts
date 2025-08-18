@@ -1,4 +1,3 @@
-// Updated service: invitation.service.ts
 import { Types } from 'mongoose';
 import Invitation from '../../models/Invitation';
 import Board from '../../models/Board';
